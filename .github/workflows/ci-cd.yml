@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: ghcr.io/oluwaseun-oyewole/gitops
+  IMAGE: ghcr.io/oluwaseun-oyewole/ci-cd
   GITOPS_REPO: oluwaseun-oyewole/ci-cd
 
 jobs:
