@@ -15,7 +15,7 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}
-  GITOPS_REPO: rslim087a/grade-api-gitops
+  GITOPS_REPO: oluwaseun-oyewole/ci-cd
 
 jobs:
   build:
@@ -46,15 +46,13 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # TODO: image scan (e.g. aquasecurity/trivy-action) before pushing
-
   deploy:
     needs: build
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency: gitops-update
-    # environment: production      # optional: require approval
+
     steps:
       - uses: actions/checkout@v4
         with:
