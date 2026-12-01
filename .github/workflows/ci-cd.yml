@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}
+  IMAGE: ghcr.io/oluwaseun-oyewole/gitops
   GITOPS_REPO: oluwaseun-oyewole/ci-cd
 
 jobs:
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ${{ env.GITOPS_REPO }}
-          token: ${{ secrets.GITOPS_PAT }} # fine-grained, this repo only
+          token: ${{ secrets.GITOPS_PAT }}
 
       - name: Bump image tag
         env:
